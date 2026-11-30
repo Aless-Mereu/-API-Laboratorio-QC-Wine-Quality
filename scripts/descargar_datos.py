@@ -4,9 +4,10 @@ import csv
 import io
 import json
 import logging
-from pathlib import Path
-
 import requests
+
+from app.config import RUTA_DATOS
+
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("descarga")
@@ -53,9 +54,9 @@ def main():
     for i, muestra in enumerate(muestras, start=1):
         muestra["id"] = i
 
-    destino = Path(__file__).with_name("muestras.json")
-    destino.write_text(json.dumps(muestras, ensure_ascii=False, indent=2), encoding="utf-8")
-    logger.info(f"{len(muestras)} muestras guardadas en {destino.name}")
+    RUTA_DATOS.parent.mkdir(parents=True, exist_ok=True)
+    RUTA_DATOS.write_text(json.dumps(muestras, ensure_ascii=False, indent=2), encoding="utf-8")
+    logger.info(f"{len(muestras)} muestras guardadas en {RUTA_DATOS}")
 
 
 if __name__ == "__main__":
