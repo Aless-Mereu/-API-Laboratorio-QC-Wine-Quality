@@ -1,6 +1,6 @@
 # Guion de demo · capturas de pantalla
 
-Guion para generar las capturas que acreditan el funcionamiento de la API en local. Cada paso indica qué ejecutar, qué debe verse y cómo nombrar la captura (carpeta `capturas/`).
+Guion para generar las capturas que acreditan el funcionamiento de la API en local. Cada paso indica qué ejecutar, qué debe verse y cómo nombrar la captura (carpeta `docs/capturas/`).
 
 > Los cambios de escritura viven en memoria: al reiniciar el servidor se recargan los 6.497 datos originales. Si algo sale mal, basta con reiniciar.
 

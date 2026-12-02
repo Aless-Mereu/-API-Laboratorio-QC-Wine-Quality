@@ -36,6 +36,8 @@ Proyecto final del módulo *APIs y Servicios de Datos* — Máster en Data Engin
 
 La explicación detallada del código y de cada decisión de diseño está en **[DOCUMENTACION.md](DOCUMENTACION.md)**.
 
+Las capturas que acreditan cada requisito están en [`docs/capturas/`](docs/capturas/). El índice de qué captura corresponde a cada requisito está en la [checklist de **DEMO.md**](DEMO.md#checklist-de-requisitos), junto con el guion paso a paso para reproducirlas.
+
 ## Datos
 
 **Wine Quality** — P. Cortez, A. Cerdeira, F. Almeida, T. Matos y J. Reis (2009), [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/186/wine+quality). Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -241,6 +243,8 @@ Ejemplo de 422 para la demo: un `POST` con `"ph": 15`.
 ## Guía de la demo (desde `/docs`)
 
 Arranca con `$env:API_KEY = "demo-pontia"` y `python -m uvicorn app.main:app --reload`, y abre http://127.0.0.1:8000/docs.
+
+> Para la versión completa con los nombres de las capturas (`01_health.png` … `11d_docker_whoami.png`), consulta **[DEMO.md](DEMO.md)**.
 
 | # | Qué hacer | Resultado esperado |
 |---|---|---|
