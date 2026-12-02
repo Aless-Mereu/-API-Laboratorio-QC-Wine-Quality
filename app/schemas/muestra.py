@@ -22,6 +22,28 @@ class Muestra(BaseModel):
     sulfatos: float = Field(ge=0, description="g/L sulfato potásico")
     alcohol: float = Field(ge=0, le=100, description="% vol")
     calidad: int = Field(ge=0, le=10, description="nota sensorial 0-10")
+    
+        
+    @model_validator(mode="after")
+    def so2_coherente(self):
+        if self.so2_libre > self.so2_total:
+            raise ValueError("so2_libre no puede superar a so2_total")
+        return self
+    
+class MuestraParcial(BaseModel):
+    tipo: TipoVino | None = None
+    acidez_fija: float | None = Field(default=None, ge=0)
+    acidez_volatil: float | None = Field(default=None, ge=0)
+    acido_citrico: float | None = Field(default=None, ge=0)
+    azucar_residual: float | None = Field(default=None, ge=0)
+    cloruros: float | None = Field(default=None, ge=0)
+    so2_libre: float | None = Field(default=None, ge=0)
+    so2_total: float | None = Field(default=None, ge=0)
+    densidad: float | None = Field(default=None, gt=0)
+    ph: float | None = Field(default=None, ge=0, le=14)
+    sulfatos: float | None = Field(default=None, ge=0)
+    alcohol: float | None = Field(default=None, ge=0, le=100)
+    calidad: int | None = Field(default=None, ge=0, le=10)  
 
 
 class MuestraOut(Muestra):

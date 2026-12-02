@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 
-from app.schemas.muestra import FiltrosMuestras, MuestraOut
-
+from app.schemas.muestra import FiltrosMuestras, Muestra, MuestraOut
 
 class RepositorioMuestras(ABC):
     @abstractmethod
@@ -13,3 +12,15 @@ class RepositorioMuestras(ABC):
 
     @abstractmethod
     def contar(self) -> int: ...
+    
+    @abstractmethod
+    def crear(self, muestra: Muestra) -> MuestraOut: ...
+
+    @abstractmethod
+    def reemplazar(self, muestra_id: int, muestra: Muestra) -> MuestraOut | None: ...
+
+    @abstractmethod
+    def borrar(self, muestra_id: int) -> bool: ...
+
+    @abstractmethod
+    def reemplazar_todas(self, muestras: list[Muestra]) -> int: ...

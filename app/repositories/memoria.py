@@ -1,14 +1,15 @@
 import json
 from collections.abc import Iterable
 from pathlib import Path
+from itertools import count
 
 from app.repositories.base import RepositorioMuestras
-from app.schemas.muestra import FiltrosMuestras, MuestraOut
-
+from app.schemas.muestra import FiltrosMuestras, MuestraOut, Muestra
 
 class RepositorioMuestrasMemoria(RepositorioMuestras):
     def __init__(self, muestras: Iterable[MuestraOut]):
         self._muestras: dict[int, MuestraOut] = {m.id: m for m in muestras}
+        self._ids = count(max(self._muestras, default=0) + 1)
 
     @classmethod
     def desde_json(cls, ruta: Path) -> "RepositorioMuestrasMemoria":
@@ -24,6 +25,26 @@ class RepositorioMuestrasMemoria(RepositorioMuestras):
         return len(datos), datos[desplazamiento:desplazamiento + limite]
 
     def contar(self) -> int:
+        return len(self._muestras)
+    
+    def crear(self, muestra: Muestra) -> MuestraOut:
+        nueva = MuestraOut(id=next(self._ids), **muestra.model_dump())
+        self._muestras[nueva.id] = nueva
+        return nueva
+
+    def reemplazar(self, muestra_id: int, muestra: Muestra) -> MuestraOut | None:
+        if muestra_id not in self._muestras:
+            return None
+        actualizada = MuestraOut(id=muestra_id, **muestra.model_dump())
+        self._muestras[muestra_id] = actualizada
+        return actualizada
+
+    def borrar(self, muestra_id: int) -> bool:
+        return self._muestras.pop(muestra_id, None) is not None
+
+    def reemplazar_todas(self, muestras: list[Muestra]) -> int:
+        self._muestras = {i: MuestraOut(id=i, **m.model_dump()) for i, m in enumerate(muestras, start=1)}
+        self._ids = count(len(self._muestras) + 1)
         return len(self._muestras)
 
     @staticmethod
